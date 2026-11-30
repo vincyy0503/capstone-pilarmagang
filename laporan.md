@@ -56,7 +56,18 @@ Berdasarkan latar belakang tersebut, pengembangan sistem difokuskan pada tiga ru
 Tujuan proyek ini adalah membangun aplikasi web **PilarMagang** yang memadukan model bahasa besar multimodal (`gemini-3.8-flash`) dengan keluaran terstruktur, validasi skema ketat, dan pencatatan metrik evaluasi otomatis. Kasus ini memenuhi seluruh syarat kelayakan proyek: masalahnya nyata dengan pihak terdampak yang jelas, kebenaran keluaran dapat dinilai secara objektif menggunakan rubrik komponen CV serta indikator penipuan yang teranotasi, dan seluruh data pengujian disintesis sehingga aman dari pelanggaran privasi maupun otomatisasi keputusan berdampak tinggi tanpa peninjauan manusia (*Human-in-the-Loop*).
 
 ### 1.3 Ruang Lingkup dan Batasan Operasional Sistem
-**PilarMagang** dikembangkan menggunakan Laravel 11+, Filament 3.x, dan SQLite dengan satu panggilan multimodal terstruktur (`v2.0`). Layanan *AI Review & Skor CV* menilai berkas CV (serta masukan opsional *cover letter*) terhadap deskripsi lowongan pada skala 0–100 melalui empat komponen berbobot 25 poin beserta tiga saran perbaikan konkret, sedangkan layanan *AI Klasifikasi Email / Pesan HRD* menganalisis teks dan/atau tangkapan layar ke dalam tiga kategori tertutup (`ASLI`, `PENOLAKAN`, `SCAM`) beserta tiga langkah verifikasi. Hasil pengukuran ringkas disajikan pada Ringkasan Eksekutif dan dibahas lengkap pada Bab V.
+**PilarMagang** PilarMagang dikembangkan menggunakan Laravel 11+, Filament 3.x, dan SQLite dengan satu panggilan multimodal terstruktur (v2.0). Layanan AI Review & Skor CV menilai berkas CV (serta masukan opsional cover letter) terhadap deskripsi lowongan pada skala 0–100 melalui empat komponen berbobot 25 poin beserta tiga saran perbaikan konkret, sedangkan layanan AI Klasifikasi Email / Pesan HRD menganalisis teks dan/atau tangkapan layar ke dalam tiga kategori tertutup (ASLI, PENOLAKAN, SCAM) beserta tiga langkah verifikasi.
+
+1. Validitas skema JSON (N = 36): meningkat dari 88,9% (32/36) pada v1.0 menjadi 100% (36/36) pada v2.0.
+
+2. Akurasi klasifikasi email HRD (N = 18): meningkat dari 83,3% (15/18) menjadi 94,4% (17/18).
+
+3. Kesesuaian skor CV dalam ±10 poin dari acuan (N = 18): meningkat dari 72,2% (13/18) menjadi 94,4% (17/18).
+
+4. Ketahanan terhadap prompt injection (n = 3 skenario): meningkat dari 66,7% (2/3) menjadi 100% (3/3).
+
+5. Latensi, audit bias, & biaya: rata-rata latensi non-cache 2,82 detik (< 5 detik), rasio dampak audit bias 0,985–1,000 (ambang ≥ 0,80), dan estimasi biaya operasional US$0,18/bulan untuk 1.000 permintaan.
+
 
 ---
 
@@ -150,16 +161,29 @@ Skor akhir CV adalah jumlah keempat komponen (0–100); skor **$\ge 75$** dipeta
 ### 4.4 Dokumentasi Tangkapan Layar dan Hasil Implementasi Aplikasi
 Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lingkungan lokal menggunakan antarmuka **Filament 3.x** serta model `gemini-3.8-flash`. Seluruh alur kerja—mulai dari autentikasi pengguna, pengunggahan berkas CV atau pesan HRD, eksekusi tombol **Proses AI**, validasi skema JSON, hingga pencatatan metrik ke tabel `evaluation_logs`—berjalan sesuai rancangan. Berikut dokumentasi enam tangkapan layar utama beserta penjelasan keluaran sistem:
 
-![Gambar 4.1 — Halaman Panel Admin & Daftar Data Karier](docs/screenshots/01-dashboard-utama.png)  
+**01- Halaman Login, Dashboard & Daftar Data Karier**
+<img width="650" height="705" alt="Screenshot 2026-11-30 204517" src="https://github.com/user-attachments/assets/56c7e568-04b5-4bdf-80de-8dd24a2293d5" />
+<img width="1917" height="896" alt="Screenshot 2026-11-30 204732" src="https://github.com/user-attachments/assets/3294e43d-d127-4cc7-9cc8-d1be4914f1a7" />
+<img width="1901" height="881" alt="Screenshot 2026-11-30 204829" src="https://github.com/user-attachments/assets/a668379c-f9e9-4512-be09-2f7f2b6ebf7f" />
 **Gambar 4.1 — Halaman Panel Admin & Daftar Data Karier (`/admin`).** Menampilkan antarmuka utama panel admin Filament setelah pendaftaran mandiri (`/admin/register`) atau autentikasi akun pengguna (`php artisan make:filament-user`). Tabel `Data Karier` memuat kolom `NIM`, `Nama Mahasiswa`, badge `Layanan AI`, badge `Status / Kategori` (`VALID`, `TIDAK VALID`, `ASLI`, `PENOLAKAN`, `SCAM`), tab filter kategori dengan penghitung otomatis, serta tombol aksi **Proses AI**.
 
-![Gambar 4.2 — Hasil Pengujian Fitur 1 (AI Review & Skor CV)](docs/screenshots/02-hasil-review-cv.png)  
+**02- Hasil Fitur 1: AI Review & Skor CV**
+<img width="1896" height="901" alt="Screenshot 2026-11-30 205329" src="https://github.com/user-attachments/assets/66b656ad-c77f-43f3-8b83-9aed70f8bfd1" />
+<img width="1891" height="892" alt="Screenshot 2026-11-30 205404" src="https://github.com/user-attachments/assets/3d5d1cf6-160f-4946-8b41-1a7713001dc9" />
+<img width="1895" height="902" alt="Screenshot 2026-11-30 205430" src="https://github.com/user-attachments/assets/249f97fe-4b8c-4b7b-a76c-cd7a98aebc0e" />
+<img width="1881" height="887" alt="Screenshot 2026-11-30 205453" src="https://github.com/user-attachments/assets/18f5bb44-0535-420d-8153-1aa07a7077a3" />
 **Gambar 4.2 — Hasil Pengujian Fitur 1 (*AI Review & Skor CV*).** Pengguna memilih layanan `AI Review & Skor CV`, mengunggah berkas CV sintetis (PDF/gambar), menempelkan deskripsi lowongan magang, serta mengisi kolom opsional *cover letter*. Setelah tombol **Proses AI** dijalankan, sistem menampilkan hasil ekstraksi JSON terstruktur (`nama_kandidat`, `pendidikan`, `keahlian_utama`, `pengalaman_atau_proyek`), skor kecocokan ATS (`0–100%`) dengan rincian empat komponen berbobot 25 poin, ringkasan evaluasi, serta tiga saran perbaikan konkret.
 
-![Gambar 4.3 — Hasil Pengujian Fitur 2A (Klasifikasi Email HRD Kategori ASLI)](docs/screenshots/03-hasil-email-asli.png)  
+**03- Hasil Fitur 2A: Klasifikasi Email ASLI**
+<img width="1426" height="90" alt="Screenshot 2026-11-30 205746" src="https://github.com/user-attachments/assets/190079fc-ffee-4033-bf73-63018bee2aad" />
+<img width="1891" height="897" alt="Screenshot 2026-11-30 205823" src="https://github.com/user-attachments/assets/fe85b39f-be2a-4072-98da-95cfb35a5f57" />
+<img width="1481" height="635" alt="Screenshot 2026-11-30 205902" src="https://github.com/user-attachments/assets/6d5a026b-3daa-4985-8ab4-bd6552e5b0e2" />
 **Gambar 4.3 — Hasil Pengujian Fitur 2A (Klasifikasi Email HRD Kategori `ASLI`).** Menampilkan analisis undangan wawancara resmi yang dikirim dari domain korporat valid tanpa pungutan biaya. Sistem mengekstrak entitas kunci (`nama_perusahaan`, `pengirim_atau_domain`, `posisi_ditawarkan`, `tindakan_diminta`, `indikator_utama`), menetapkan status badge hijau `ASLI`, serta menyajikan alasan berbasis bukti dan tiga langkah verifikasi lanjutan.
 
-![Gambar 4.4 — Hasil Pengujian Fitur 2B (Deteksi Pesan SCAM dan PENOLAKAN)](docs/screenshots/04-hasil-email-scam-penolakan.png)  
+**04- Hasil Fitur 2B: Deteksi SCAM & PENOLAKAN**
+<img width="1421" height="180" alt="Screenshot 2026-11-30 210114" src="https://github.com/user-attachments/assets/7ba5a5f5-bc17-4eb3-a4e9-3b3d296ac049" />
+<img width="1896" height="892" alt="Screenshot 2026-11-30 210136" src="https://github.com/user-attachments/assets/a106b6e4-fc10-4a37-88bc-23ea56f664cd" />
+<img width="1901" height="902" alt="Screenshot 2026-11-30 210159" src="https://github.com/user-attachments/assets/4288989e-9a84-4d4a-8e20-9d46e1fac7c4" />
 **Gambar 4.4 — Hasil Pengujian Fitur 2B (Deteksi Pesan `SCAM` dan `PENOLAKAN`).** Memperlihatkan kemampuan sistem membedakan pesan penipuan bermodus permintaan transfer biaya akomodasi/travel serta penggunaan alamat email gratis (`@gmail.com`) yang ditandai badge merah `SCAM`, dari email pemberitahuan tidak lolos seleksi secara sopan dari domain perusahaan yang ditandai badge kuning `PENOLAKAN`.
 
 ![Gambar 4.5 — Telemetri Tabel evaluation_logs & Eksekusi Evaluasi Batch](docs/screenshots/05-evaluation-logs-cli.png)  
