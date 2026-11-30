@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->registration()
             ->brandName('PilarMagang')
             ->brandLogo(fn () => new HtmlString('
                 <div style="display:flex;align-items:center;gap:11px;">
