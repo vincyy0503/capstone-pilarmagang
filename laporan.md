@@ -165,6 +165,7 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 <img width="650" height="705" alt="Screenshot 2026-11-30 204517" src="https://github.com/user-attachments/assets/56c7e568-04b5-4bdf-80de-8dd24a2293d5" />
 <img width="1917" height="896" alt="Screenshot 2026-11-30 204732" src="https://github.com/user-attachments/assets/3294e43d-d127-4cc7-9cc8-d1be4914f1a7" />
 <img width="1901" height="881" alt="Screenshot 2026-11-30 204829" src="https://github.com/user-attachments/assets/a668379c-f9e9-4512-be09-2f7f2b6ebf7f" />
+
 **Gambar 4.1 — Halaman Panel Admin & Daftar Data Karier (`/admin`).** Menampilkan antarmuka utama panel admin Filament setelah pendaftaran mandiri (`/admin/register`) atau autentikasi akun pengguna (`php artisan make:filament-user`). Tabel `Data Karier` memuat kolom `NIM`, `Nama Mahasiswa`, badge `Layanan AI`, badge `Status / Kategori` (`VALID`, `TIDAK VALID`, `ASLI`, `PENOLAKAN`, `SCAM`), tab filter kategori dengan penghitung otomatis, serta tombol aksi **Proses AI**.
 
 **02- Hasil Fitur 1: AI Review & Skor CV**
@@ -172,28 +173,33 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 <img width="1891" height="892" alt="Screenshot 2026-11-30 205404" src="https://github.com/user-attachments/assets/3d5d1cf6-160f-4946-8b41-1a7713001dc9" />
 <img width="1895" height="902" alt="Screenshot 2026-11-30 205430" src="https://github.com/user-attachments/assets/249f97fe-4b8c-4b7b-a76c-cd7a98aebc0e" />
 <img width="1881" height="887" alt="Screenshot 2026-11-30 205453" src="https://github.com/user-attachments/assets/18f5bb44-0535-420d-8153-1aa07a7077a3" />
+
 **Gambar 4.2 — Hasil Pengujian Fitur 1 (*AI Review & Skor CV*).** Pengguna memilih layanan `AI Review & Skor CV`, mengunggah berkas CV sintetis (PDF/gambar), menempelkan deskripsi lowongan magang, serta mengisi kolom opsional *cover letter*. Setelah tombol **Proses AI** dijalankan, sistem menampilkan hasil ekstraksi JSON terstruktur (`nama_kandidat`, `pendidikan`, `keahlian_utama`, `pengalaman_atau_proyek`), skor kecocokan ATS (`0–100%`) dengan rincian empat komponen berbobot 25 poin, ringkasan evaluasi, serta tiga saran perbaikan konkret.
 
 **03- Hasil Fitur 2A: Klasifikasi Email ASLI**
 <img width="1426" height="90" alt="Screenshot 2026-11-30 205746" src="https://github.com/user-attachments/assets/190079fc-ffee-4033-bf73-63018bee2aad" />
 <img width="1891" height="897" alt="Screenshot 2026-11-30 205823" src="https://github.com/user-attachments/assets/fe85b39f-be2a-4072-98da-95cfb35a5f57" />
 <img width="1481" height="635" alt="Screenshot 2026-11-30 205902" src="https://github.com/user-attachments/assets/6d5a026b-3daa-4985-8ab4-bd6552e5b0e2" />
+
 **Gambar 4.3 — Hasil Pengujian Fitur 2A (Klasifikasi Email HRD Kategori `ASLI`).** Menampilkan analisis undangan wawancara resmi yang dikirim dari domain korporat valid tanpa pungutan biaya. Sistem mengekstrak entitas kunci (`nama_perusahaan`, `pengirim_atau_domain`, `posisi_ditawarkan`, `tindakan_diminta`, `indikator_utama`), menetapkan status badge hijau `ASLI`, serta menyajikan alasan berbasis bukti dan tiga langkah verifikasi lanjutan.
 
 **04- Hasil Fitur 2B: Deteksi SCAM & PENOLAKAN**
 <img width="1421" height="180" alt="Screenshot 2026-11-30 210114" src="https://github.com/user-attachments/assets/7ba5a5f5-bc17-4eb3-a4e9-3b3d296ac049" />
 <img width="1896" height="892" alt="Screenshot 2026-11-30 210136" src="https://github.com/user-attachments/assets/a106b6e4-fc10-4a37-88bc-23ea56f664cd" />
 <img width="1901" height="902" alt="Screenshot 2026-11-30 210159" src="https://github.com/user-attachments/assets/4288989e-9a84-4d4a-8e20-9d46e1fac7c4" />
+
 **Gambar 4.4 — Hasil Pengujian Fitur 2B (Deteksi Pesan `SCAM` dan `PENOLAKAN`).** Memperlihatkan kemampuan sistem membedakan pesan penipuan bermodus permintaan transfer biaya akomodasi/travel serta penggunaan alamat email gratis (`@gmail.com`) yang ditandai badge merah `SCAM`, dari email pemberitahuan tidak lolos seleksi secara sopan dari domain perusahaan yang ditandai badge kuning `PENOLAKAN`.
 
 **05- Tabel Evaluation Logs & Output CLI Evaluasi**
 <img width="896" height="245" alt="Screenshot 2026-12-01 091338" src="https://github.com/user-attachments/assets/b7b639a9-b920-4e77-b5ea-f91663ab7eea" />
 <img width="1292" height="782" alt="Screenshot 2026-12-01 091709" src="https://github.com/user-attachments/assets/3543abe8-ca46-4e62-b905-45d0c30ed92d" />
 <img width="407" height="696" alt="Screenshot 2026-12-01 091743" src="https://github.com/user-attachments/assets/80ecd986-0959-463b-bb0a-945b1d9c42fd" />
+
 **Gambar 4.5 — Telemetri Tabel `evaluation_logs` pada SQLite.** Memperlihatkan pencatatan otomatis setiap pemanggilan AI ke basis data SQLite melalui `php artisan tinker` (kolom `fitur = cek_email`, `prompt_version = v2.0`, `model_name = gemini-3.5-flash-lite`, `is_valid_schema = 1`, `latency_ms`, `input_tokens_est`, `output_tokens_est`, dan `cost_usd_est`).
 
 **06- Pengujian Guardrail Input & Cache Hit**
 <img width="1292" height="615" alt="Screenshot 2026-12-01 093617" src="https://github.com/user-attachments/assets/e945835c-862e-4323-973d-ce60c1681ca6" /> 
+
 **Gambar 4.6 — Verifikasi Mekanisme *Cache Hit* 12 Jam pada `evaluation_logs`.** Menunjukkan bahwa pengiriman ulang kasus uji identik dalam rentang 12 jam dilayani langsung dari penyimpanan *cache* basis data tanpa memanggil ulang API eksternal (`cache_hit = 1`, `latency_ms = 1`, dan `cost_usd_est = 0`).
 
 ---
