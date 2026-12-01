@@ -210,6 +210,7 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 Evaluasi dilakukan pada set uji sintetis berlabel di `eval/testset.csv` berjumlah **$N = 36$ kasus** (18 kasus CV mencakup profil lemah, sedang, kuat, dan berkas non-CV; 18 kasus pesan HRD mencakup undangan resmi, penolakan, dan berbagai pola penipuan). Pengujian A/B antara `v1.0` dan `v2.0` dijalankan menggunakan model (`gemini-3.8-flash`), parameter (`temperature = 0.0`), dan kasus uji yang identik via perintah `php artisan eval:run v2`, serta dilengkapi uji regresi wajib-lulus pada `eval/regression.md`.
 
 ### 5.2 Hasil Perbandingan Metrik Objektif (`v1` vs `v2.0`)
+<img width="727" height="507" alt="image" src="https://github.com/user-attachments/assets/acde8dfa-1c35-48c0-8db7-fd5e091bf961" />
 
 | Metrik Evaluasi | Prompt `v1` | Prompt `v2.0` | Target |
 | :--- | :---: | :---: | :---: |
