@@ -16,7 +16,11 @@
 ## RINGKASAN EKSEKUTIF
 
 ### Masalah
-Mahasiswa tingkat sarjana dan vokasi (semester 5–7) yang melamar program magang menghadapi dua hambatan utama: (1) tingginya tingkat kegagalan CV pada penyaringan awal berbasis *Applicant Tracking System* (ATS) akibat ketidaksesuaian kata kunci keterampilan, uraian pengalaman tanpa capaian terukur, serta tata letak dokumen yang sulit dibaca mesin, sementara unit karier kampus memiliki keterbatasan kapasitas untuk memberikan ulasan personal secara cepat; dan (2) maraknya penipuan rekrutmen berkedok panggilan HRD melalui pesan instan maupun email berdomain gratis yang mencatut nama perusahaan besar dan meminta pungutan biaya akomodasi/administrasi atau pengumpulan data sensitif.
+Mahasiswa tingkat sarjana dan vokasi (semester 5–7) yang melamar program magang menghadapi dua hambatan utama: 
+
+**(1) tingginya tingkat kegagalan CV pada penyaringan awal berbasis *Applicant Tracking System* (ATS)** akibat ketidaksesuaian kata kunci keterampilan, uraian pengalaman tanpa capaian terukur, serta tata letak dokumen yang sulit dibaca mesin, sementara unit karier kampus memiliki keterbatasan kapasitas untuk memberikan ulasan personal secara cepat;
+
+**(2) maraknya penipuan rekrutmen berkedok panggilan HRD** melalui pesan instan maupun email berdomain gratis yang mencatut nama perusahaan besar dan meminta pungutan biaya akomodasi/administrasi atau pengumpulan data sensitif.
 
 ### Solusi
 **PilarMagang** dikembangkan sebagai aplikasi web berbasis Laravel 11+, Filament 3.x, dan SQLite yang memanfaatkan model multimodal Google Gemini (`gemini-3.8-flash`, prompt `v2.0`) dalam satu alur inferensi terstruktur untuk menyediakan dua layanan utama: (a) *AI Review & Skor CV ATS* yang mengekstrak informasi faktual dari berkas CV (`PDF`, `JPG`, `PNG`, `WEBP`) beserta masukan opsional *cover letter* tanpa mengarang fakta, menilai kesesuaian terhadap kualifikasi lowongan pada skala 0–100 (empat komponen berbobot 25 poin, ambang `VALID` $\ge 75$), dan memberikan tiga saran perbaikan konkret; serta (b) *AI Klasifikasi Email / Pesan HRD* yang menganalisis teks maupun tangkapan layar ke dalam tiga kategori tertutup (`ASLI`, `PENOLAKAN`, `SCAM`) lengkap dengan indikator pengirim/domain, penalaran bertahap, dan tiga langkah verifikasi. Sistem dilengkapi pertahanan empat lapis, rantai *fallback* model otomatis, *cache* 12 jam berbasis MD5, dan pencatatan telemetri `evaluation_logs`.
