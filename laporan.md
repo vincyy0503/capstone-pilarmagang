@@ -310,6 +310,14 @@ Evaluasi yang dilakukan memiliki batas bukti yang harus dipahami secara objektif
 
 ---
 
+## BAB IX: KESIMPULAN
+
+**PilarMagang** berhasil menjawab dua masalah nyata mahasiswa pelamar magang, yaitu CV yang gugur pada penyaringan ATS dan pesan rekrutmen palsu, melalui satu aplikasi yang berjalan dari masukan sampai keluaran. Empat teknik terpilih (*multimodal*, *few-shot* terkurasi, *Chain-of-Thought*, serta *persona* dan *role*) terintegrasi dalam satu panggilan model dan masing-masing menjawab kebutuhan **R1** sampai **R4**, sementara latensi (**R6**) tetap dalam target. Prompt `v2.0` menaikkan validitas skema JSON dari **60,7%** menjadi **100%** ($p = 0,001$), menurunkan kegagalan skema dari **39,3%** menjadi **0%**, dan memangkas latensi rata-rata *non-cache* dari **33,40 detik** menjadi **16,97 detik** (target `< 20 detik`). Uji *batch* sintetis mencapai **100% (6/6)**, ketahanan *prompt injection* dan *cache hit* **100%**, rasio dampak audit bias **0,985 sampai 1,000** (di atas batas `0,80`), dan perkiraan biaya sekitar **US$0,18 per bulan** pada 1.000 permintaan.
+
+Meskipun demikian, hasil ini memiliki batas. Uji *batch* hanya mencakup **6 kasus**, pengujian injeksi mencakup skenario yang terbatas, dan penilaian acuan dilakukan oleh satu penilai. Celah keamanan **T3**, **T5**, dan **T6** juga masih terbuka sehingga sistem hanya aman untuk data sintetis dan wajib ditutup sebelum dipakai pada data nyata. Karena itu, keluaran sistem diposisikan sebagai **rekomendasi awal** yang tetap ditinjau dan diverifikasi oleh manusia, dan langkah berikutnya sebagaimana **Bab VIII** adalah memperluas set uji, menutup celah keamanan, serta menguji sistem bersama praktisi HRD.
+
+---
+
 ## LAMPIRAN: RINGKASAN EVALUASI TEKNIS & PANDUAN REPRODUKSIBILITAS
 
 ### Lampiran A. Ringkasan Analisis Teknik AI, Capaian Evaluasi, dan Batasan Sistem
