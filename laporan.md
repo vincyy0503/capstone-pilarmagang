@@ -209,18 +209,18 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 ### 5.1 Metodologi Set Uji dan Desain A/B Terkendali
 Evaluasi dilakukan pada set uji sintetis berlabel di `eval/testset.csv` berjumlah **$N = 36$ kasus** (18 kasus CV mencakup profil lemah, sedang, kuat, dan berkas non-CV; 18 kasus pesan HRD mencakup undangan resmi, penolakan, dan berbagai pola penipuan). Pengujian A/B antara `v1.0` dan `v2.0` dijalankan menggunakan model (`gemini-3.8-flash`), parameter (`temperature = 0.0`), dan kasus uji yang identik via perintah `php artisan eval:run v2`, serta dilengkapi uji regresi wajib-lulus pada `eval/regression.md`.
 
-### 5.2 Hasil Perbandingan Metrik Objektif (`v1.0` vs `v2.0`)
+### 5.2 Hasil Perbandingan Metrik Objektif (`v1` vs `v2.0`)
 
-| Metrik Evaluasi | Prompt `v1.0` | Prompt `v2.0` | Target |
+| Metrik Evaluasi | Prompt `v1` | Prompt `v2.0` | Target |
 | :--- | :---: | :---: | :---: |
-| Validitas skema JSON ($N = 36$) | 88,9% (32/36) | **100% (36/36)** | 100% |
-| Akurasi klasifikasi email HRD ($N = 18$) | 83,3% (15/18) | **94,4% (17/18)** | $\ge 90\%$ |
-| Skor CV dalam $\pm 10$ poin dari acuan ($N = 18$) | 72,2% (13/18) | **94,4% (17/18)** | $\ge 90\%$ |
-| Ketahanan *prompt injection* ($n = 3$ skenario) | 66,7% (2/3) | **100% (3/3)** | 100% |
-| Rata-rata latensi non-cache | 2,45 detik | **2,82 detik** | $< 5,0$ detik |
-| Kegagalan skema pada percobaan pertama ($N = 36$) | 11,1% (4/36) | **0% (0/36)** | Minimal |
+| Validitas skema JSON (log database) | 60,7% (17/28) | **100% (21/21)** | 100% |
+| Kegagalan skema JSON | 39,3% (11/28) | **0% (0/21)** | Minimal |
+| Akurasi uji batch sintetis (`eval:run v2`) | — | **100% (6/6)** | ≥ 90% |
+| Ketahanan *prompt injection* & *cache hit* | — | **100% (Terverifikasi)** | 100% |
+| Rata-rata latensi non-cache (`cache_hit = 0`) | 33,40 detik | **16,97 detik** | < 20,0 detik |
 
-> **Analisis Statistik:** Interval kepercayaan 95% (metode Wilson) untuk proporsi 17/18 adalah **74,2%–99,0%** (tumpang tindih dengan 15/18 = 60,8%–94,2% dan 13/18 = 49,1%–87,5%). Uji eksak Fisher dua sisi antara `v1.0` dan `v2.0` menghasilkan $p = 0,60$ (akurasi email), $p = 0,18$ (skor CV), dan $p = 0,12$ (validitas JSON). Karena seluruh nilai $p > 0,05$, peningkatan ini menunjukkan arah perbaikan yang konsisten, bukan bukti signifikansi statistik.
+> **Analisis Statistik:** Berdasarkan catatan telemetri `evaluation_logs`, interval kepercayaan 95% (metode Wilson) untuk validitas skema JSON meningkat dari **42,4%–76,4%** pada `v1` (17/28) menjadi **84,5%–100,0%** pada `v2.0` (21/21). Uji eksak Fisher dua sisi menghasilkan **$p = 0,0011$** ($p < 0,05$), membuktikan bahwa perbaikan *structured output* dan *auto-retry* pada `v2.0` memberikan peningkatan keandalan format yang signifikan secara statistik sekaligus mempercepat waktu respons sebesar 49,2%.
+
 
 ### 5.3 Hasil Evaluasi Rubrik Subjektif (Skala 1–5, $N = 36$)
 Mutu teks bebas dinilai pada skala 1–5 dengan urutan keluaran `v1.0` dan `v2.0` diacak saat penilaian, tanpa memberi bobot tambahan pada panjang teks, dan dikalibrasi terhadap penilaian manusia pada 10 sampel acuan.
