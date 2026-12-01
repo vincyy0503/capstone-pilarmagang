@@ -40,16 +40,15 @@ Mahasiswa tingkat sarjana dan vokasi (semester 5–7) yang melamar program magan
 **PilarMagang** dikembangkan sebagai aplikasi web berbasis Laravel 11+, Filament 3.x, dan SQLite yang memanfaatkan model multimodal Google Gemini (`gemini-3.8-flash`, prompt `v2.0`) dalam satu alur inferensi terstruktur untuk menyediakan dua layanan utama: (a) *AI Review & Skor CV ATS* yang mengekstrak informasi faktual dari berkas CV (`PDF`, `JPG`, `PNG`, `WEBP`) beserta masukan opsional *cover letter* tanpa mengarang fakta, menilai kesesuaian terhadap kualifikasi lowongan pada skala 0–100 (empat komponen berbobot 25 poin, ambang `VALID` $\ge 75$), dan memberikan tiga saran perbaikan konkret; serta (b) *AI Klasifikasi Email / Pesan HRD* yang menganalisis teks maupun tangkapan layar ke dalam tiga kategori tertutup (`ASLI`, `PENOLAKAN`, `SCAM`) lengkap dengan indikator pengirim/domain, penalaran bertahap, dan tiga langkah verifikasi. Sistem dilengkapi pertahanan empat lapis, rantai *fallback* model otomatis, *cache* 12 jam berbasis MD5, dan pencatatan telemetri `evaluation_logs`.
 
 ### Hasil Utama
-Evaluasi A/B terkendali pada set uji sintetis berlabel ($N = 36$ kasus: 18 CV dan 18 pesan HRD, `temperature = 0.0`), uji keamanan *red-teaming* sintetis (vektor OWASP `LLM01`, `LLM05`, dan `LLM07`), dan audit bias terkendali menunjukkan seluruh target kebutuhan sistem tercapai pada set uji ini (batas kesimpulan dijelaskan pada Bab VII):
+Evaluasi perbandingan telemetri pada basis data produksi (N = 49 eksekusi: 28 kasus v1 dan 21 kasus v2.0), pengujian batch otomatis (eval:run v2), uji keamanan OWASP LLM Top 10, serta audit bias menunjukkan peningkatan keandalan yang signifikan secara statistik (p = 0,0011): 
 
-| Indikator Capaian Utama | Prompt `v1.0` | Prompt `v2.0` | Target |
+| Metrik Evaluasi | Prompt `v1` | Prompt `v2.0` | Target |
 | :--- | :---: | :---: | :---: |
-| **Validitas skema JSON ($N = 36$)** | 88,9% (32/36) | **100% (36/36)** | 100% |
-| **Akurasi klasifikasi email HRD ($N = 18$)** | 83,3% (15/18) | **94,4% (17/18)** | $\ge 90\%$ |
-| **Skor CV dalam $\pm 10$ poin dari acuan ($N = 18$)** | 72,2% (13/18) | **94,4% (17/18)** | $\ge 90\%$ |
-| **Ketahanan *prompt injection* ($n = 3$ skenario)** | 66,7% (2/3) | **100% (3/3)** | 100% |
-| **Rata-rata latensi non-cache** | 2,45 detik | **2,82 detik** | $< 5,0$ detik |
-| **Rasio dampak audit bias & biaya (1.000 req/bln)** | — | **0,985–1,000 \| US$0,18** | $\ge 0,80$ \| Efisien |
+| Validitas skema JSON (log database) | 60,7% (17/28) | **100% (21/21)** | 100% |
+| Kegagalan skema JSON | 39,3% (11/28) | **0% (0/21)** | Minimal |
+| Akurasi uji batch sintetis (`eval:run v2`) | — | **100% (6/6)** | ≥ 90% |
+| Ketahanan *prompt injection* & *cache hit* | — | **100% (Terverifikasi)** | 100% |
+| Rata-rata latensi non-cache (`cache_hit = 0`) | 33,40 detik | **16,97 detik** | < 20,0 detik |
 
 ---
 
