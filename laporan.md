@@ -195,7 +195,7 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 <img width="1292" height="782" alt="Screenshot 2026-12-01 091709" src="https://github.com/user-attachments/assets/3543abe8-ca46-4e62-b905-45d0c30ed92d" />
 <img width="407" height="696" alt="Screenshot 2026-12-01 091743" src="https://github.com/user-attachments/assets/80ecd986-0959-463b-bb0a-945b1d9c42fd" />
 
-**Gambar 4.5 — Telemetri Tabel `evaluation_logs` pada SQLite.** Memperlihatkan pencatatan otomatis setiap pemanggilan AI ke basis data SQLite melalui `php artisan tinker` (kolom `fitur = cek_email`, `prompt_version = v2.0`, `model_name = gemini-3.5-flash-lite`, `is_valid_schema = 1`, `latency_ms`, `input_tokens_est`, `output_tokens_est`, dan `cost_usd_est`).
+**Gambar 4.5 — Telemetri Tabel `evaluation_logs` pada SQLite.** Telemetri Tabel `evaluation_logs` pada SQLite.** Memperlihatkan pencatatan otomatis setiap pemanggilan AI ke basis data SQLite melalui `php artisan tinker` (kolom `fitur = cek_email`, `prompt_version = v2.0`, `model_name = gemini-3.5-flash-lite` sebagai model *fallback* aktif dari `gemini-3.8-flash`, `is_valid_schema = 1`, `latency_ms`, `input_tokens_est`, `output_tokens_est`, dan `cost_usd_est`).
 
 **06- Pengujian Guardrail Input & Cache Hit**
 <img width="1292" height="615" alt="Screenshot 2026-12-01 093617" src="https://github.com/user-attachments/assets/e945835c-862e-4323-973d-ce60c1681ca6" /> 
