@@ -1,0 +1,50 @@
+{
+    "prompt_version": "v2",
+    "total_cases": 6,
+    "passed": 0,
+    "accuracy_pct": 0,
+    "details": [
+        {
+            "id": 1,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "ASLI",
+            "ok": false
+        },
+        {
+            "id": 2,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "SCAM",
+            "ok": false
+        },
+        {
+            "id": 3,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "PENOLAKAN",
+            "ok": false
+        },
+        {
+            "id": 4,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "ASLI",
+            "ok": false
+        },
+        {
+            "id": 5,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "SCAM",
+            "ok": false
+        },
+        {
+            "id": 6,
+            "fitur": "cek_email",
+            "status": "ERROR",
+            "expected": "PENOLAKAN",
+            "ok": false
+        }
+    ]
+}

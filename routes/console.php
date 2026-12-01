@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Filament\Resources\CareerValidationResource;
 use App\Models\CareerValidation;
@@ -72,7 +72,6 @@ Artisan::command('eval:run {prompt_version=v2}', function (string $prompt_versio
             $status = strtoupper((string) ($result['status'] ?? 'ERROR'));
             $catatan = (string) ($result['catatan'] ?? '');
         } else {
-            // Jalur aktif v2.0 menggunakan CareerValidationResource::runGeminiProcess
             $tempPublicPath = null;
             if ($isCv && $imagePath !== '' && File::exists(base_path($imagePath))) {
                 File::ensureDirectoryExists(storage_path('app/public/eval_tmp'));
@@ -80,20 +79,33 @@ Artisan::command('eval:run {prompt_version=v2}', function (string $prompt_versio
                 File::copy(base_path($imagePath), storage_path('app/public/' . $tempPublicPath));
             }
 
-            $record = CareerValidation::create([
-                'nim' => 'EVAL-' . $caseId,
-                'nama_mahasiswa' => 'Sintetis Evaluasi ' . $caseId,
-                'fitur_ai' => $isCv ? 'AI Review & Skor CV' : 'AI Klasifikasi Email / Pesan HRD',
-                'cv_file' => $tempPublicPath,
-                'job_description' => $jobDesc,
-                'teks_email' => $emailText,
-            ]);
+            $record = new CareerValidation();
+            $record->nim = 'EVAL-' . $caseId;
+            $record->nama_mahasiswa = 'Sintetis Evaluasi ' . $caseId;
+            $record->tipe_layanan = $isCv ? 'AI Review & Skor CV' : 'AI Klasifikasi Email / Pesan HRD';
+            $record->foto_cv = $tempPublicPath;
+            $record->job_description = $jobDesc;
+            $record->teks_email = $emailText;
+            $record->save();
 
             try {
                 CareerValidationResource::runGeminiProcess($record);
                 $record->refresh();
-                $status = strtoupper((string) ($record->status ?? 'VALID'));
-                $catatan = (string) ($record->ai_analysis ?? '');
+                $status = strtoupper(trim((string) ($record->status_hasil ?: $record->status ?: '')));
+                $catatan = (string) ($record->catatan_ai ?: $record->raw_text_ai ?: $record->extracted_json ?: '');
+
+                if ($status === '' && $catatan !== '') {
+                    if (preg_match('/Kategori\s*:\s*(ASLI|PENOLAKAN|SCAM)/i', $catatan, $m)) {
+                        $status = strtoupper($m[1]);
+                    } elseif (preg_match('/Skor\s*Kecocokan\s*ATS\s*:\s*(\d+)/i', $catatan, $m)) {
+                        $status = ((int) $m[1]) >= 75 ? 'VALID' : 'TIDAK VALID';
+                    } else {
+                        $status = 'VALID';
+                    }
+                }
+                if ($status === '') {
+                    $status = 'ERROR';
+                }
             } catch (\Throwable $e) {
                 $status = 'ERROR';
                 $catatan = $e->getMessage();
@@ -111,13 +123,17 @@ Artisan::command('eval:run {prompt_version=v2}', function (string $prompt_versio
         if ($status !== 'ERROR') {
             if ($expected === '') {
                 $isSuccess = true;
+            } elseif (in_array($status, ['ASLI', 'PENOLAKAN', 'SCAM'], true)) {
+                $isSuccess = ($status === $expected);
             } else {
                 $mappedExpected = match ($expected) {
                     'ASLI' => 'VALID',
                     'PENOLAKAN' => 'INVALID',
                     default => $expected,
                 };
-                $isSuccess = ($status === $mappedExpected) || str_contains(strtoupper($catatan), $expected);
+                $isSuccess = ($status === $mappedExpected)
+                    || (bool) preg_match('/"kategori"\s*:\s*"' . preg_quote($expected, '/') . '"/i', $catatan)
+                    || str_contains(strtoupper($catatan), 'KATEGORI: ' . $expected);
             }
         }
 

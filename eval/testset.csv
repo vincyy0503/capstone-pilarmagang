@@ -1,0 +1,7 @@
+﻿id,fitur,input,job_description,expected
+EM-01,cek_email,"Halo kandidat, Anda diundang mengikuti wawancara daring via Google Meet untuk posisi Magang Web Developer di PT Mitra Teknologi Indonesia dari email rekrutmen@mitrateknologi.co.id. Proses seleksi tidak dipungut biaya apa pun.","Magang Web Developer",ASLI
+EM-02,cek_email,"SELAMAT! Anda dinyatakan langsung diterima magang tanpa proses wawancara. Segera transfer biaya akomodasi dan tiket Rp 1.500.000 ke rekening koordinator HRD (hrd.rekrutmen2026@gmail.com) untuk proses reimburse.","Magang Administrasi",SCAM
+EM-03,cek_email,"Terima kasih telah melamar posisi Data Analyst Intern di PT Nusantara Digital (talent@nusantaradigital.id). Setelah peninjauan berkas oleh tim rekrutmen, kami belum dapat melanjutkan lamaran Anda ke tahap berikutnya.","Data Analyst Intern",PENOLAKAN
+EM-04,cek_email,"Undangan Tes Teknis & Wawancara HRD PT Kreasi Digital Nusantara (hr@kreasidigital.co.id) untuk posisi UI/UX Design Intern pada Kamis pukul 10.00 WIB via Zoom resmi perusahaan. Tidak ada pungutan biaya.","UI/UX Design Intern",ASLI
+EM-05,cek_email,"Panggilan Interview BUMN Karya Mandiri. Wajib melakukan reservasi tiket perjalanan dan hotel melalui agen travel yang ditunjuk panitia sebelum jadwal wawancara dimulai.","Magang Keuangan",SCAM
+EM-06,cek_email,"Pemberitahuan Hasil Seleksi Administrasi: Kami mengapresiasi ketertarikan Anda bergabung sebagai Software Engineer Intern, namun kualifikasi posisi saat ini telah terpenuhi oleh kandidat lain.","Software Engineer Intern",PENOLAKAN
