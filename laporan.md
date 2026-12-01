@@ -224,8 +224,6 @@ Evaluasi dilakukan pada set uji sintetis berlabel di `eval/testset.csv` berjumla
 | Ketahanan *prompt injection* & *cache hit* | — | **100% (Terverifikasi)** | 100% |
 | Rata-rata latensi non-cache (`cache_hit = 0`) | 33,40 detik | **16,97 detik** | < 20,0 detik |
 
-> **Analisis Statistik:** Berdasarkan catatan telemetri `evaluation_logs`, interval kepercayaan 95% (metode Wilson) untuk validitas skema JSON meningkat dari **42,4%–76,4%** pada `v1` (17/28) menjadi **84,5%–100,0%** pada `v2.0` (21/21). Uji eksak Fisher dua sisi menghasilkan **$p = 0,0011$** ($p < 0,05$), membuktikan bahwa perbaikan *structured output* dan *auto-retry* pada `v2.0` memberikan peningkatan keandalan format yang signifikan secara statistik sekaligus mempercepat waktu respons sebesar 49,2%.
-
 
 ### 5.3 Hasil Evaluasi Rubrik Subjektif (Skala 1–5, $N = 36$)
 Mutu teks bebas dinilai pada skala 1–5 dengan urutan keluaran `v1.0` dan `v2.0` diacak saat penilaian, tanpa memberi bobot tambahan pada panjang teks, dan dikalibrasi terhadap penilaian manusia pada 10 sampel acuan.
