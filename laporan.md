@@ -1,15 +1,29 @@
-# PilarMagang — AI Career & Recruitment Assistant
+<div align="center">
 
-**Laporan Teknis Proyek Capstone Generative AI (Modul 14)**  
-*Sistem Validasi CV ATS dan Klasifikasi Keamanan Pesan HRD Berbasis Gemini Multimodal*
+# LAPORAN TEKNIS PROYEK CAPSTONE GENERATIVE AI
+## PilarMagang — AI Career & Recruitment Assistant
+**“Statistik dan Probabilitas B”**
 
-- **Penyusun:** Vina Aisya Hafiz
-- **NIM:** [4524210131]
-- **Teknologi Utama:** Laravel 11+, Filament 3.x, SQLite
-- **Model & Versi Prompt:** `gemini-3.8-flash` (`v2.0`)
-- **Repositori Git:** [Tautan Repositori Publik]
-- **Video Demo (5–8 mnt):** [Tautan Video / demo/video-link.md](demo/video-link.md)
+<img width="335" height="314" alt="Download Logo Universitas Pancasila (UP)" src="https://github.com/user-attachments/assets/98ef7112-4bd2-4eb9-84d0-2fd7355c0f56" />
 
+<br>
+
+**Disusun Oleh:**<br>
+Vina Aisya Hafiz<br>
+4524210131
+
+<br>
+
+**Dosen Pengampu:**<br>
+Prof. Dr. Dra. Andiani, M.Kom.
+
+<br>
+
+**PROGRAM STUDI TEKNIK INFORMATIKA**<br>
+**UNIVERSITAS PANCASILA**<br>
+**2026/2027**
+
+</div>
 ---
 
 
