@@ -186,10 +186,15 @@ Aplikasi **PilarMagang** telah diimplementasikan secara penuh dan diuji pada lin
 <img width="1901" height="902" alt="Screenshot 2026-11-30 210159" src="https://github.com/user-attachments/assets/4288989e-9a84-4d4a-8e20-9d46e1fac7c4" />
 **Gambar 4.4 — Hasil Pengujian Fitur 2B (Deteksi Pesan `SCAM` dan `PENOLAKAN`).** Memperlihatkan kemampuan sistem membedakan pesan penipuan bermodus permintaan transfer biaya akomodasi/travel serta penggunaan alamat email gratis (`@gmail.com`) yang ditandai badge merah `SCAM`, dari email pemberitahuan tidak lolos seleksi secara sopan dari domain perusahaan yang ditandai badge kuning `PENOLAKAN`.
 
-![Gambar 4.5 — Telemetri Tabel evaluation_logs & Eksekusi Evaluasi Batch](docs/screenshots/05-evaluation-logs-cli.png)  
+05- Tabel Evaluation Logs & Output CLI Evaluasi
+<img width="896" height="245" alt="Screenshot 2026-12-01 091338" src="https://github.com/user-attachments/assets/b7b639a9-b920-4e77-b5ea-f91663ab7eea" />
+<img width="1292" height="782" alt="Screenshot 2026-12-01 091709" src="https://github.com/user-attachments/assets/3543abe8-ca46-4e62-b905-45d0c30ed92d" />
+<img width="407" height="696" alt="Screenshot 2026-12-01 091743" src="https://github.com/user-attachments/assets/80ecd986-0959-463b-bb0a-945b1d9c42fd" />
+
 **Gambar 4.5 — Telemetri Tabel `evaluation_logs` & Eksekusi Evaluasi Batch.** Memperlihatkan pencatatan otomatis setiap pemanggilan AI ke basis data SQLite (kolom `fitur`, `prompt_version = v2.0`, `model_name = gemini-3.8-flash`, `is_valid_schema = 1`, `latency_ms`, `input_tokens_est`, `output_tokens_est`, dan `cost_usd_est`) beserta ringkasan keluaran pengujian batch di terminal.
 
-![Gambar 4.6 — Pengujian Pertahanan Guardrail & Mekanisme Cache Hit 12 Jam](docs/screenshots/06-guardrail-cache.png)  
+06- Pengujian Guardrail Input & Cache Hit
+<img width="1292" height="615" alt="Screenshot 2026-12-01 093617" src="https://github.com/user-attachments/assets/e945835c-862e-4323-973d-ce60c1681ca6" /> 
 **Gambar 4.6 — Pengujian Pertahanan Guardrail & Mekanisme *Cache Hit* 12 Jam.** Menunjukkan bahwa teks masukan yang melebihi batas `5.000` karakter atau mengandung upaya *prompt injection* (tag penutup palsu dan instruksi manipulasi skor) berhasil dinetralkan oleh `sanitizeUntrustedInput()`, serta pengiriman ulang kasus uji identik dalam rentang 12 jam dilayani instan dari *cache* (`cache_hit = true`, `cost_usd_est = 0`).
 
 ---
