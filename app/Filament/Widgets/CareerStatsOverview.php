@@ -14,6 +14,8 @@ class CareerStatsOverview extends BaseWidget
 {
     protected static ?int $sort = 1;
 
+    protected static bool $isLazy = false;
+
     protected function getColumns(): int
     {
         return 4;
@@ -174,7 +176,8 @@ class CareerStatsOverview extends BaseWidget
                 width: 74px;
                 height: 74px;
                 border-radius: 50%;
-                background: conic-gradient({$accent} 0% {$pct}%, rgba(15, 23, 42, 0.14) {$pct}% 100%);
+                background-color: rgba(15, 23, 42, 0.14);
+                background-image: conic-gradient({$accent} 0% {$pct}%, rgba(15, 23, 42, 0.14) {$pct}% 100%);
                 display: flex;
                 align-items: center;
                 justify-content: center;
