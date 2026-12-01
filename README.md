@@ -28,27 +28,24 @@
 
 ```text
 pilar-magang/
-├── app/                     # Padanan src/ (Bagian H): kode Laravel & Filament (Resource, Model, Service, Provider)
-├── routes/
-│   └── console.php          # Perintah Artisan evaluasi batch (php artisan eval:run v2)
+├── README.md                 # Panduan instalasi & reproduksibilitas dari nol
 ├── prompts/
-│   ├── v1/                  # Arsip prompt versi awal (JANGAN dihapus)
-│   ├── v2/                  # Prompt versi aktif (v2.0)
-│   └── CHANGELOG.md         # Riwayat perubahan prompt & alasannya
+│   ├── v1/                   # Arsip prompt awal (cv_extract, cv_review, email_check)
+│   ├── v2/                   # Prompt aktif v2.0 (review_cv_v2.txt, cek_email_v2.txt)
+│   └── CHANGELOG.md          # Catatan perubahan prompt & justifikasi teknis
+├── app/                      # Kode sumber utama aplikasi Laravel
+│   ├── Filament/             # CareerValidationResource.php, Pages, dan Dashboard
+│   ├── Models/               # CareerValidation.php & EvaluationLog.php
+│   └── Services/             # PilarMagangService.php (arsip pipeline v1.0)
+├── database/migrations/      # Skema tabel career_validations & evaluation_logs
+├── routes/console.php        # Perintah CLI evaluasi batch (eval:run v2) & audit bias
 ├── eval/
-│   ├── samples/             # Berkas sampel sintetis (gambar/PDF CV & screenshot pesan HRD)
-│   ├── testset.csv          # Set uji sintetis (minimal 30 kasus)
-│   ├── results/             # Hasil pengukuran tiap versi (v1 vs v2)
-│   └── regression.md        # Kasus wajib tetap benar (uji regresi)
-├── docs/
-│   ├── laporan.md           # Laporan teknis 9 bagian
-│   ├── security-checklist.md
-│   ├── bias-audit.md
-│   └── cost-estimate.md
-├── demo/
-│   └── video-link.md        # Tautan video demo (5–8 menit)
-└── README.md
-```
+│   ├── samples/              # Berkas CV & tangkapan layar pesan HRD sintetis
+│   ├── testset.csv           # Set uji sintetis berlabel (CV & Email HRD)
+│   ├── results/              # Log hasil pengukuran v1 vs v2.0
+│   └── regression.md         # Skenario wajib lulus pada setiap pembaruan prompt
+├── docs/                     # laporan.md, security-checklist.md, bias-audit.md, cost-estimate.md
+└── demo/video-link.md        # Tautan video demonstrasi aplikasi (5–8 menit)
 
 > **Catatan Struktur (Bagian H):** Karena proyek ini dibangun menggunakan kerangka kerja **Laravel**, direktori `app/` berfungsi sebagai padanan dari direktori `src/` pada struktur wajib Bagian H (memuat seluruh *Models*, *Services*, *Filament Resources*, dan *Providers*).
 
